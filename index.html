@@ -1,0 +1,771 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta
+    name="viewport"
+    content="width=device-width, initial-scale=1, viewport-fit=cover"
+  >
+  <meta name="theme-color" content="#09131d">
+  <meta name="description" content="写给 dscad 的考前祝福">
+  <title>给 dscad｜Lumos</title>
+
+  <style>
+    :root {
+      --night: #09131d;
+      --night-light: #102331;
+      --gold: #d9b66f;
+      --paper: #e7d6b2;
+      --paper-dark: #cab58a;
+      --ink: #382d21;
+      --muted: #bdb3a2;
+      --line: #75664e;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      background: var(--night);
+      color: #f4ead7;
+      font-family: "Songti SC", "STSong", "Noto Serif SC", serif;
+    }
+
+    button {
+      font: inherit;
+    }
+
+    .topbar {
+      position: fixed;
+      z-index: 20;
+      top: 0;
+      right: 0;
+      left: 0;
+      display: flex;
+      height: 64px;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 max(20px, calc((100vw - 1120px) / 2));
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+      background: rgba(9, 19, 29, 0.95);
+      backdrop-filter: blur(10px);
+    }
+
+    .brand {
+      border: 0;
+      background: none;
+      color: var(--gold);
+      cursor: pointer;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+    }
+
+    .music {
+      min-width: 72px;
+      height: 38px;
+      padding: 0 14px;
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      background: rgba(255, 255, 255, 0.04);
+      color: #eee0c5;
+      cursor: pointer;
+    }
+
+    .hero {
+      position: relative;
+      display: grid;
+      min-height: 100svh;
+      place-items: center;
+      overflow: hidden;
+      padding: 110px 22px 70px;
+      background:
+        radial-gradient(circle at 75% 30%, #244253 0, transparent 35%),
+        var(--night);
+      transition: background 500ms ease;
+    }
+
+    .stars,
+    .stars::before,
+    .stars::after {
+      position: absolute;
+      inset: 0;
+      content: "";
+      background-image:
+        radial-gradient(#e8cf91 1px, transparent 1px);
+      background-size: 67px 67px;
+      opacity: 0.35;
+      animation: drift 12s linear infinite;
+    }
+
+    .stars::before {
+      background-size: 97px 97px;
+      opacity: 0.2;
+      transform: translate(20px, 9px);
+    }
+
+    .stars::after {
+      background-size: 137px 137px;
+      opacity: 0.25;
+      transform: translate(47px, 31px);
+    }
+
+    .hero-inner {
+      position: relative;
+      z-index: 2;
+      display: grid;
+      width: min(100%, 1120px);
+      align-items: center;
+      gap: 64px;
+      grid-template-columns: 1.08fr 0.92fr;
+    }
+
+    .tag {
+      display: inline-block;
+      padding: 9px 14px;
+      background: var(--paper);
+      color: #4b3b28;
+      font-size: 13px;
+      transform: rotate(-1deg);
+    }
+
+    .hello {
+      margin: 28px 0 0;
+      color: var(--muted);
+      font-size: 18px;
+    }
+
+    .hero h1 {
+      margin: 10px 0 0;
+      font-size: clamp(50px, 7vw, 78px);
+      line-height: 1.1;
+    }
+
+    .hero h1 span {
+      color: var(--gold);
+    }
+
+    .actions {
+      display: flex;
+      gap: 12px;
+      margin-top: 34px;
+    }
+
+    .btn {
+      min-height: 48px;
+      padding: 0 22px;
+      border: 1px solid var(--line);
+      background: transparent;
+      color: #f4ead7;
+      cursor: pointer;
+    }
+
+    .btn:hover,
+    .music:hover {
+      border-color: var(--gold);
+      color: var(--gold);
+    }
+
+    .btn:focus-visible,
+    .music:focus-visible,
+    .brand:focus-visible,
+    .envelope:focus-visible {
+      outline: 2px solid var(--gold);
+      outline-offset: 3px;
+    }
+
+    .btn.primary {
+      border-color: var(--gold);
+      background: var(--gold);
+      color: #17212a;
+      font-weight: 700;
+    }
+
+    .btn.primary:hover {
+      background: #e6c982;
+      color: #17212a;
+    }
+
+    .hint {
+      margin-top: 18px;
+      color: #827969;
+      font-size: 12px;
+    }
+
+    .art {
+      width: min(100%, 420px);
+      margin: auto;
+      padding: 10px;
+      border: 1px solid var(--line);
+      background: #111d29;
+      transform: rotate(1deg);
+    }
+
+    .art-inner {
+      display: grid;
+      aspect-ratio: 4 / 5;
+      place-items: center;
+      padding: 34px;
+      background:
+        radial-gradient(
+          circle at 50% 30%,
+          rgba(215, 184, 110, 0.33),
+          transparent 25%
+        ),
+        linear-gradient(#142b3a, #09131d);
+      color: #e5ca8e;
+      font-size: clamp(28px, 4vw, 46px);
+      line-height: 1.5;
+      text-align: center;
+    }
+
+    .art-inner small {
+      display: block;
+      margin-top: 20px;
+      color: #b5aa96;
+      font-size: 14px;
+    }
+
+    .letter-section {
+      padding: 90px 20px;
+      background: var(--paper-dark);
+      color: var(--ink);
+    }
+
+    .envelope,
+    .letter {
+      width: min(100%, 800px);
+      margin: auto;
+      padding: 40px;
+      border: 1px solid #826d4b;
+      background: #dcc79d;
+      box-shadow: 0 12px 30px rgba(51, 38, 21, 0.13);
+    }
+
+    .envelope {
+      display: block;
+      color: var(--ink);
+      cursor: pointer;
+      text-align: center;
+    }
+
+    .envelope p {
+      margin: 0;
+    }
+
+    .envelope h2 {
+      margin: 36px 0 8px;
+      font-size: 34px;
+    }
+
+    .seal {
+      display: grid;
+      width: 64px;
+      height: 64px;
+      place-items: center;
+      margin: 26px auto 0;
+      border-radius: 50%;
+      background: #6f2930;
+      color: #ecd39f;
+      font-size: 20px;
+      font-weight: 700;
+    }
+
+    .letter {
+      display: none;
+      background: var(--paper);
+      transform: rotate(0.2deg);
+    }
+
+    .letter.open {
+      display: block;
+      animation: rise 400ms ease-out;
+    }
+
+    .letter-head {
+      padding-bottom: 18px;
+      border-bottom: 1px solid #8d7955;
+      color: #695a45;
+      font-size: 14px;
+    }
+
+    .letter-body {
+      max-width: 650px;
+      margin: auto;
+      padding: 34px 0;
+      font-size: clamp(18px, 2.8vw, 22px);
+      line-height: 1.9;
+    }
+
+    .letter-body h2 {
+      margin: 0 0 20px;
+      font-size: 32px;
+    }
+
+    .letter-body p {
+      margin: 14px 0;
+    }
+
+    .reminders {
+      padding: 88px 20px;
+      background: #0e1a25;
+    }
+
+    .reminder-inner {
+      display: grid;
+      width: min(100%, 1080px);
+      margin: auto;
+      gap: 70px;
+      grid-template-columns: 0.65fr 1.35fr;
+    }
+
+    .eyebrow {
+      color: var(--gold);
+      font-size: 13px;
+      letter-spacing: 0.2em;
+    }
+
+    .description {
+      color: #afafa8;
+      line-height: 1.8;
+    }
+
+    .list {
+      border-top: 1px solid #45515b;
+    }
+
+    .item {
+      display: grid;
+      padding: 24px 0;
+      border-bottom: 1px solid #45515b;
+      gap: 24px;
+      grid-template-columns: 150px 1fr;
+    }
+
+    .item strong {
+      color: #f2e8d5;
+    }
+
+    .item span {
+      color: #aaa394;
+      line-height: 1.6;
+    }
+
+    .footer {
+      padding: 38px 20px;
+      background: #071019;
+      color: #928a7c;
+      font-size: 14px;
+      text-align: center;
+    }
+
+    .footer b {
+      display: block;
+      margin-top: 8px;
+      color: var(--gold);
+    }
+
+    .lumos-on .hero {
+      background:
+        radial-gradient(
+          circle at 28% 46%,
+          rgba(238, 217, 156, 0.27) 0,
+          transparent 34%
+        ),
+        radial-gradient(
+          circle at 75% 30%,
+          #315b70 0,
+          transparent 38%
+        ),
+        var(--night-light);
+    }
+
+    .toast {
+      position: fixed;
+      z-index: 40;
+      bottom: 28px;
+      left: 50%;
+      padding: 13px 18px;
+      border: 1px solid #796a50;
+      background: #172632;
+      color: #f4ead7;
+      opacity: 0;
+      pointer-events: none;
+      transform: translate(-50%, 20px);
+      transition: 250ms;
+      white-space: nowrap;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translate(-50%, 0);
+    }
+
+    @keyframes rise {
+      from {
+        opacity: 0;
+        transform: translateY(10px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0) rotate(0.2deg);
+      }
+    }
+
+    @keyframes drift {
+      to {
+        transform: translateY(67px);
+      }
+    }
+
+    @media (max-width: 760px) {
+      .hero-inner,
+      .reminder-inner {
+        grid-template-columns: 1fr;
+      }
+
+      .hero-inner {
+        gap: 48px;
+      }
+
+      .art {
+        max-width: 330px;
+      }
+
+      .actions {
+        flex-direction: column;
+      }
+
+      .btn {
+        width: 100%;
+      }
+
+      .letter-section,
+      .reminders {
+        padding: 72px 18px;
+      }
+
+      .envelope,
+      .letter {
+        padding: 28px 22px;
+      }
+
+      .reminder-inner {
+        gap: 30px;
+      }
+
+      .item {
+        gap: 8px;
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      * {
+        scroll-behavior: auto !important;
+        animation: none !important;
+        transition: none !important;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <header class="topbar">
+    <button class="brand" type="button" onclick="scrollToTop()">
+      LUMOS
+    </button>
+
+    <button
+      id="musicButton"
+      class="music"
+      type="button"
+      onclick="toggleMusic()"
+      aria-label="播放背景音乐"
+    >
+      播放音乐
+    </button>
+  </header>
+
+  <main>
+    <section class="hero" id="hero">
+      <div class="stars" aria-hidden="true"></div>
+
+      <div class="hero-inner">
+        <div>
+          <span class="tag">Lumos，点亮一下</span>
+
+          <p class="hello">dscad，</p>
+
+          <h1>
+            Lumos<br>
+            <span>光亮咒已就绪</span>
+          </h1>
+
+          <div class="actions">
+            <button
+              class="btn primary"
+              type="button"
+              onclick="openLetter()"
+            >
+              打开信件
+            </button>
+
+            <button
+              id="lumosButton"
+              class="btn"
+              type="button"
+              onclick="toggleLumos()"
+            >
+              施放 Lumos
+            </button>
+          </div>
+
+          <p class="hint">友情提醒：准考证比魔杖重要。</p>
+        </div>
+
+        <div class="art">
+          <div class="art-inner">
+            <div>
+              THE LIGHT<br>
+              IS READY
+
+              <small>Lumos Maxima · 光效可切换</small>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="letter-section" id="letter">
+      <button
+        id="envelope"
+        class="envelope"
+        type="button"
+        onclick="openLetter()"
+      >
+        <p>考前短笺</p>
+        <h2>一封信</h2>
+        <p>点击拆开</p>
+        <span class="seal">H</span>
+      </button>
+
+      <article id="letterPaper" class="letter">
+        <div class="letter-head">
+          考前短笺 · 写于考试前一晚
+        </div>
+
+        <div class="letter-body">
+          <h2>dscad：</h2>
+
+          <p>站到考场上就已经很厉害啦！</p>
+
+          <p>
+            考的全会，蒙的全对！所有努力都不会白费！
+          </p>
+
+          <p>放轻松！结果都会是好的！</p>
+        </div>
+      </article>
+    </section>
+
+    <section class="reminders">
+      <div class="reminder-inner">
+        <div>
+          <p class="eyebrow">考前提醒</p>
+
+          <p class="description">
+            证件、考场、早餐和路线，快速确认一遍。
+          </p>
+        </div>
+
+        <div class="list">
+          <div class="item">
+            <strong>证件和文具</strong>
+            <span>
+              身份证、准考证、黑色签字笔，出门前确认一遍。
+            </span>
+          </div>
+
+          <div class="item">
+            <strong>考场信息</strong>
+            <span>
+              再看一眼考点、考场号和入场时间。
+            </span>
+          </div>
+
+          <div class="item">
+            <strong>早餐和水</strong>
+            <span>
+              选择平时熟悉的食物，带好需要的饮用水。
+            </span>
+          </div>
+
+          <div class="item">
+            <strong>路程时间</strong>
+            <span>
+              查好路线，为路上预留一些时间。
+            </span>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    dscad，这个小网页就到这里。
+    <b>Mischief managed.</b>
+  </footer>
+
+  <div id="toast" class="toast" role="status"></div>
+
+  <script>
+    let lumosEnabled = false;
+    let audioContext = null;
+    let musicTimer = null;
+    let noteIndex = 0;
+
+    const melody = [
+      293.66,
+      349.23,
+      440,
+      392,
+      329.63,
+      440,
+      523.25,
+      392
+    ];
+
+    function showToast(text) {
+      const toast = document.getElementById("toast");
+
+      toast.textContent = text;
+      toast.classList.add("show");
+
+      window.clearTimeout(toast.hideTimer);
+
+      toast.hideTimer = window.setTimeout(() => {
+        toast.classList.remove("show");
+      }, 2200);
+    }
+
+    function scrollToTop() {
+      document.getElementById("hero").scrollIntoView({
+        behavior: "smooth"
+      });
+    }
+
+    function openLetter() {
+      document.getElementById("envelope").style.display = "none";
+      document.getElementById("letterPaper").classList.add("open");
+
+      document.getElementById("letter").scrollIntoView({
+        behavior: "smooth"
+      });
+    }
+
+    function toggleLumos() {
+      lumosEnabled = !lumosEnabled;
+
+      document.body.classList.toggle(
+        "lumos-on",
+        lumosEnabled
+      );
+
+      document.getElementById("lumosButton").textContent =
+        lumosEnabled ? "Nox" : "施放 Lumos";
+
+      showToast(
+        lumosEnabled
+          ? "Lumos！守护神正在为 dscad 照亮前路"
+          : "Nox，光芒已收起"
+      );
+    }
+
+    function playNote() {
+      const oscillator = audioContext.createOscillator();
+      const gain = audioContext.createGain();
+
+      oscillator.type = "sine";
+      oscillator.frequency.value =
+        melody[noteIndex % melody.length];
+
+      noteIndex += 1;
+
+      gain.gain.setValueAtTime(
+        0,
+        audioContext.currentTime
+      );
+
+      gain.gain.linearRampToValueAtTime(
+        0.035,
+        audioContext.currentTime + 0.08
+      );
+
+      gain.gain.exponentialRampToValueAtTime(
+        0.001,
+        audioContext.currentTime + 1.8
+      );
+
+      oscillator.connect(gain);
+      gain.connect(audioContext.destination);
+
+      oscillator.start();
+      oscillator.stop(audioContext.currentTime + 1.9);
+    }
+
+    function toggleMusic() {
+      const button =
+        document.getElementById("musicButton");
+
+      if (audioContext) {
+        window.clearInterval(musicTimer);
+        audioContext.close();
+
+        audioContext = null;
+        musicTimer = null;
+
+        button.textContent = "播放音乐";
+        button.setAttribute(
+          "aria-label",
+          "播放背景音乐"
+        );
+
+        showToast("音乐已暂停");
+        return;
+      }
+
+      const AudioContextClass =
+        window.AudioContext ||
+        window.webkitAudioContext;
+
+      if (!AudioContextClass) {
+        showToast("当前浏览器不支持播放音乐");
+        return;
+      }
+
+      audioContext = new AudioContextClass();
+
+      playNote();
+
+      musicTimer = window.setInterval(
+        playNote,
+        1150
+      );
+
+      button.textContent = "暂停音乐";
+      button.setAttribute(
+        "aria-label",
+        "暂停背景音乐"
+      );
+
+      showToast("魔法旋律已开启");
+    }
+  </script>
+</body>
+</html>
